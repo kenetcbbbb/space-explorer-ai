@@ -1,0 +1,234 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #020306;
+  color: #e8eaf0;
+  font-family: Arial, sans-serif;
+}
+
+/* 3D-сцена */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Верхняя панель */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 30px;
+
+  background: rgba(5, 6, 9, 0.8);
+  border-bottom: 1px solid #252830;
+
+  z-index: 2;
+}
+
+.brand {
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  background: #11141b;
+  color: #d7d9df;
+
+  border: 1px solid #30343d;
+  border-radius: 6px;
+
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #bba16b;
+}
+
+/* Информация о системе */
+.info {
+  position: fixed;
+  top: 85px;
+  left: 30px;
+  z-index: 2;
+}
+
+.info p {
+  color: #999eaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.info h1 {
+  font-size: 24px;
+  font-weight: normal;
+}
+
+/* Карточка планеты */
+.planet-panel {
+  position: fixed;
+  top: 180px;
+  left: 30px;
+
+  width: 250px;
+  padding: 18px;
+
+  background: rgba(10, 12, 17, 0.85);
+  border: 1px solid #30343d;
+  border-radius: 10px;
+
+  z-index: 2;
+}
+
+.planet-panel p {
+  color: #aab0bc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Управление камерой */
+.camera-controls {
+  position: fixed;
+  right: 30px;
+  top: 40%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  z-index: 2;
+}
+
+/* AI-панель */
+.assistant {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+
+  padding: 18px;
+
+  background: rgba(10, 12, 17, 0.95);
+  border: 1px solid #30343d;
+  border-radius: 12px;
+
+  z-index: 2;
+}
+
+.assistant p {
+  color: #9da3af;
+  font-size: 12px;
+}
+
+#research-form {
+  display: flex;
+  gap: 10px;
+}
+
+#research-input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 12px;
+
+  background: #07090e;
+  color: white;
+
+  border: 1px solid #30343d;
+  border-radius: 6px;
+}
+
+.quick-queries {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quick-queries button {
+  flex: 1;
+  font-size: 11px;
+}
+
+/* Логи агента */
+.mission-log {
+  position: fixed;
+  top: 85px;
+  right: 30px;
+
+  width: 300px;
+  padding: 15px;
+
+  background: rgba(5, 7, 11, 0.9);
+  border: 1px solid #30343d;
+  border-radius: 8px;
+
+  z-index: 2;
+}
+
+.mission-log h2 {
+  font-size: 10px;
+  color: #bba16b;
+}
+
+#log-list {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #c4c8d0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.report {
+  position: fixed;
+  top: 180px;
+  right: 30px;
+  width: 300px;
+  padding: 18px;
+  background: rgba(10, 12, 17, 0.95);
+  border: 1px solid #30343d;
+  border-radius: 10px;
+  z-index: 3;
+  color: #e8eaf0;
+}
+
+.report p {
+  color: #aab0bc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#report-stats {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#report-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#report-stats small {
+  color: #999eaa;
+}

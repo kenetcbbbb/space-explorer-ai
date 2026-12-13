@@ -1,0 +1,120 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>SPACE EXPLORER AI</title>
+</head>
+
+<body>
+  <!-- 3D-космос будет создан здесь через Three.js -->
+  <div id="space-root"></div>
+
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="brand">
+      SPACE EXPLORER AI
+    </div>
+
+    <nav>
+      <button id="nav-explore">Explore</button>
+      <button id="nav-log">Mission log</button>
+      <button id="nav-about">About</button>
+      <button id="toggle-orbits">Orbit</button>
+    </nav>
+  </header>
+
+  <!-- Информация о текущей области космоса -->
+  <section class="info">
+    <p>LIVE SIMULATION / MILKY WAY</p>
+    <h1>Solar system</h1>
+    <p>Sol · Orion Arm</p>
+  </section>
+
+  <!-- Информация о выбранной планете -->
+  <section class="planet-panel">
+    <h2 id="planet-name">Solar System</h2>
+
+    <p id="planet-description">
+      Explore our cosmic neighborhood.
+    </p>
+  </section>
+
+  <!-- Журнал действий AI-агента -->
+  <section id="logs" class="mission-log">
+    <h2>AI MISSION LOG</h2>
+    <div id="log-list"></div>
+  </section>
+
+  <!-- Научный отчёт о выбранном объекте -->
+  <section id="report" class="report hidden">
+    <button id="close-report">Close ×</button>
+
+    <h2 id="report-name">PLANET</h2>
+
+    <p id="report-description"></p>
+
+    <div id="report-stats"></div>
+  </section>
+
+  <!-- Управление камерой -->
+  <section class="camera-controls">
+    <button id="zoom-in" title="Zoom in">+</button>
+    <button id="zoom-out" title="Zoom out">−</button>
+    <button id="reset-camera" title="Reset camera">◎</button>
+  </section>
+
+  <!-- Панель исследования -->
+  <section class="assistant">
+    <h2>Where will your curiosity take you?</h2>
+
+    <p>
+      Welcome to Space Explorer AI.
+      Что вы хотите сегодня изучить?
+    </p>
+
+    <form id="research-form">
+      <input
+        id="research-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Ask anything about the universe..."
+      >
+
+      <button type="submit">
+        Explore →
+      </button>
+    </form>
+
+    <!-- Быстрые запросы -->
+    <div class="quick-queries">
+      <button type="button" data-query="Найди Сатурн">
+        Explore Saturn
+      </button>
+
+      <button
+        type="button"
+        data-query="Найди ближайшую экзопланету"
+      >
+        Find an exoplanet
+      </button>
+
+      <button
+        type="button"
+        data-query="Есть ли жизнь на Марсе?"
+      >
+        Is there life on Mars?
+      </button>
+    </div>
+  </section>
+
+  <!-- Подключение главного JavaScript-файла -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
