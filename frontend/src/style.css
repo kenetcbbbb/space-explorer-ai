@@ -38,7 +38,7 @@ canvas {
 
 .brand {
   letter-spacing: 2px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
 }
 
@@ -72,7 +72,7 @@ button:hover {
 
 .info p {
   color: #999eaa;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 2px;
 }
 
@@ -99,7 +99,7 @@ button:hover {
 
 .planet-panel p {
   color: #aab0bc;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -119,34 +119,38 @@ button:hover {
 /* AI-панель */
 .assistant {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 550px;
+  max-width: calc(100% - 40px);
 
   padding: 18px;
 
   background: rgba(10, 12, 17, 0.95);
   border: 1px solid #30343d;
-  border-radius: 12px;
+  border-radius: 14px;
 
   z-index: 2;
 }
 
 .assistant p {
   color: #9da3af;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 #research-form {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 #research-input {
   flex: 1;
   min-width: 0;
-
   padding: 12px;
+  font-size: 14px;
 
   background: #07090e;
   color: white;
@@ -166,25 +170,24 @@ button:hover {
   font-size: 11px;
 }
 
-/* Логи агента */
+
+/* AI MISSION LOG */
 .mission-log {
   position: fixed;
   top: 85px;
   right: 30px;
-
   width: 300px;
   padding: 15px;
-
   background: rgba(5, 7, 11, 0.9);
   border: 1px solid #30343d;
   border-radius: 8px;
-
   z-index: 2;
 }
 
 .mission-log h2 {
-  font-size: 10px;
+  font-size: 11px;
   color: #bba16b;
+  margin-top: 0;
 }
 
 #log-list {
@@ -193,21 +196,30 @@ button:hover {
   color: #c4c8d0;
 }
 
-.hidden {
-  display: none !important;
+#log-list div {
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
+/* Научный отчёт */
 .report {
   position: fixed;
   top: 180px;
   right: 30px;
   width: 300px;
+  max-height: 55vh;
+  overflow-y: auto;
   padding: 18px;
   background: rgba(10, 12, 17, 0.95);
   border: 1px solid #30343d;
   border-radius: 10px;
-  z-index: 3;
+  z-index: 5;
   color: #e8eaf0;
+}
+
+.report h2 {
+  font-size: 16px;
+  color: #bba16b;
 }
 
 .report p {
@@ -230,4 +242,9 @@ button:hover {
 
 #report-stats small {
   color: #999eaa;
+}
+
+/* Скрытие панелей */
+.hidden {
+  display: none !important;
 }

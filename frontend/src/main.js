@@ -221,110 +221,64 @@ moon.userData = {
 moonOrbit.add(moon);
 
 
- // F. Красивые кольца Сатурна
-
- // F. Кольца Сатурна с тонкой полосатой текстурой
+ // F. Семь отдельных колец Сатурна
 
 const saturn = planets.find(
   planet => planet.userData.name === 'Saturn'
 );
 
-// Создаём текстуру колец процедурно
-const ringCanvas = document.createElement('canvas');
+// Цвета семи колец
+const ringColors = [
+  0xc9b58e,
+  0x8e806b,
+  0xd8c6a0,
+  0x756b5e,
+  0xc4ad83,
+  0x9d8b70,
+  0xd2c09b
+];
 
-ringCanvas.width = 2048;
-ringCanvas.height = 8;
+// Внутренние и внешние радиусы каждого кольца
+const ringSizes = [
+  [1.25, 1.38],
+  [1.43, 1.56],
+  [1.61, 1.76],
+  [1.81, 1.96],
+  [2.01, 2.16],
+  [2.21, 2.36],
+  [2.41, 2.65]
+];
 
-const ringContext = ringCanvas.getContext('2d');
+const saturnRings = new THREE.Group();
 
-const ringImage = ringContext.createImageData(
-  ringCanvas.width,
-  ringCanvas.height
-);
+ringSizes.forEach(([inner, outer], index) => {
+  const geometry = new THREE.RingGeometry(
+    saturn.userData.radius * inner,
+    saturn.userData.radius * outer,
+    256
+  );
 
-for (let x = 0; x < ringCanvas.width; x++) {
-  const t = x / ringCanvas.width;
+  const material = new THREE.MeshBasicMaterial({
+    color: ringColors[index],
+    transparent: true,
+    opacity: 0.78,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
 
-  // Множество тонких полос
-  const bands =
-    Math.sin(t * 420) * 0.12 +
-    Math.sin(t * 950) * 0.07 +
-    Math.sin(t * 1800) * 0.035;
+  const ring = new THREE.Mesh(geometry, material);
 
-  // Общая яркость кольца
-  let brightness = 0.72 + bands;
+  // Все кольца находятся в одной плоскости
+  ring.rotation.x = 0;
 
-  // Щель Кассини — тёмный промежуток
-  if (t > 0.58 && t < 0.63) {
-    brightness *= 0.12;
-  }
-
-  // Более тёмная внутренняя область
-  if (t < 0.12) {
-    brightness *= 0.55;
-  }
-
-  // Внешний край становится прозрачнее
-  let alpha = 220;
-
-  if (t > 0.88) {
-    alpha = Math.max(
-      0,
-      220 * (1 - (t - 0.88) / 0.12)
-    );
-  }
-
-  for (let y = 0; y < ringCanvas.height; y++) {
-    const index =
-      (y * ringCanvas.width + x) * 4;
-
-    ringImage.data[index] =
-      190 * brightness;
-
-    ringImage.data[index + 1] =
-      170 * brightness;
-
-    ringImage.data[index + 2] =
-      130 * brightness;
-
-    ringImage.data[index + 3] =
-      alpha;
-  }
-}
-
-ringContext.putImageData(ringImage, 0, 0);
-
-// Создаём текстуру
-const ringTexture = new THREE.CanvasTexture(
-  ringCanvas
-);
-
-ringTexture.colorSpace = THREE.SRGBColorSpace;
-
-// Геометрия кольца
-const ringGeometry = new THREE.RingGeometry(
-  saturn.userData.radius * 1.25,
-  saturn.userData.radius * 2.5,
-  512
-);
-
-// Материал кольца
-const ringMaterial = new THREE.MeshBasicMaterial({
-  map: ringTexture,
-  transparent: true,
-  side: THREE.DoubleSide,
-  depthWrite: false
+  saturnRings.add(ring);
 });
 
-const saturnRings = new THREE.Mesh(
-  ringGeometry,
-  ringMaterial
-);
-
-// Наклон колец
-saturnRings.rotation.x = -Math.PI / 2.35;
+// Небольшой наклон всей системы колец
+saturnRings.rotation.set(-Math.PI / 2, 0, 0);
 
 saturn.add(saturnRings);
+
 
 
 // G. Орбиты
@@ -496,7 +450,6 @@ async function research(query) {
   report.classList.add('hidden');
 
   addLog('Запрос получен. Подключение к Backend...');
-  
   try {
     // Отправляем запрос на Python-сервер
     const response = await fetch(

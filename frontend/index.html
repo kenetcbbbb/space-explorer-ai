@@ -1,17 +1,13 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPACE EXPLORER AI</title>
 </head>
 
 <body>
-  <!-- 3D-космос будет создан здесь через Three.js -->
   <div id="space-root"></div>
 
   <!-- Верхняя панель -->
@@ -21,36 +17,26 @@
     </div>
   </header>
 
-  <!-- Информация о текущей области космоса -->
-<section class="info">
-  <p>ASTRONOMICAL OBSERVATION SYSTEM</p>
-  <h1>THE SOLAR SYSTEM</h1>
-  <p>Milky Way Galaxy</p>
-  <p>Explore our cosmic neighborhood.</p>
-</section>
+  <!-- Информация о космической области -->
+  <section class="info">
+    <p>ASTRONOMICAL OBSERVATION SYSTEM</p>
+    <h1>THE SOLAR SYSTEM</h1>
+    <p>Milky Way Galaxy</p>
+    <p>Explore our cosmic neighborhood.</p>
+  </section>
 
-  <!-- Информация о выбранной планете -->
-  <!--<section class="planet-panel">
-    <h2 id="planet-name">Solar System</h2>
-    <p id="planet-description">
-      Explore our cosmic neighborhood.
-    </p>
-  </section>-->
 
-<!-- Журнал действий AI-агента -->
-  <!-- <section id="logs" class="mission-log">
+  <!-- Журнал AI-агента -->
+  <section id="logs" class="mission-log">
     <h2>AI MISSION LOG</h2>
     <div id="log-list"></div>
-  </section> -->
+  </section>
 
-  <!-- Научный отчёт о выбранном объекте -->
+  <!-- Научный отчёт -->
   <section id="report" class="report hidden">
     <button id="close-report">Close ×</button>
-
     <h2 id="report-name">PLANET</h2>
-
     <p id="report-description"></p>
-
     <div id="report-stats"></div>
   </section>
 
@@ -64,10 +50,7 @@
   <!-- Панель исследования -->
   <section class="assistant">
     <h2>Welcome to Space Explorer AI</h2>
-
-    <p>
-      Что вы хотите сегодня изучить?
-    </p>
+    <p>Что вы хотите сегодня изучить?</p>
 
     <form id="research-form">
       <input
@@ -76,13 +59,10 @@
         autocomplete="off"
         placeholder="Ask anything about the universe..."
       >
-
-      <button type="submit">
-        Исследовать
-      </button>
+      <button type="submit">Исследовать</button>
     </form>
+  </section>
 
-  <!-- Подключение главного JavaScript-файла -->
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
