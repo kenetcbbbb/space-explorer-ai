@@ -490,33 +490,71 @@ function findPlanet(query) {
   );
 }
 
+
 async function research(query) {
   logList.replaceChildren();
   report.classList.add('hidden');
 
-  addLog('Запрос получен. Начинаю исследование...');
-  await pause(650);
+  addLog('Запрос получен. Подключение к Backend...');
+  
+  try {
+    // Отправляем запрос на Python-сервер
+    const response = await fetch(
+      'https://space-explorer-ai-backend.onrender.com/api/research',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          query: query
+        })
+      }
+    );
 
-  addLog('Анализ запроса и поиск объекта...');
-  await pause(650);
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.status}`);
+    }
 
-  const object = findPlanet(query);
+    // Получаем ответ Backend
+    const data = await response.json();
 
-  if (object) {
-    addLog(`Объект найден: ${object.userData.russianName}.`);
-    await pause(500);
+    addLog('Соединение с Backend установлено.');
+    await pause(400);
 
-    addLog('Построение маршрута...');
-    await pause(600);
+    addLog('Ответ получен. Анализирую результат...');
 
-    addLog('Warp sequence initiated...');
+    if (data.status === 'success') {
+      addLog(`Backend обнаружил объект: ${data.object}.`);
 
-    flyTo(object);
+      // Находим соответствующий объект в 3D-сцене
+      const object = findPlanet(query);
 
-    addLog('Target detected. Research mode activated.');
-  } else {
-    addLog('Объект пока не найден в Солнечной системе.');
-    addLog('Попробуй: «Найди Сатурн» или «Найди Луну».');
+      if (object) {
+        await pause(500);
+
+        addLog('Построение маршрута...');
+        await pause(500);
+
+        addLog('Warp sequence initiated...');
+
+        flyTo(object);
+
+        addLog('Target detected. Research mode activated.');
+      } else {
+        addLog('Объект найден Backend, но отсутствует в 3D-сцене.');
+      }
+
+    } else {
+      addLog(data.message || 'Объект не найден.');
+      addLog('Попробуй: «Найди Сатурн» или «Найди Луну».');
+    }
+
+  } catch (error) {
+    console.error('Backend connection error:', error);
+
+    addLog('Ошибка подключения к Backend.');
+    addLog('Проверь доступность сервера Render.');
   }
 }
 
