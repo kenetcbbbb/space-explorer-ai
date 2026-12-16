@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -20,36 +19,29 @@
     <div class="brand">
       SPACE EXPLORER AI
     </div>
-
-    <nav>
-      <button id="nav-explore">Explore</button>
-      <button id="nav-log">Mission log</button>
-      <button id="nav-about">About</button>
-      <button id="toggle-orbits">Orbit</button>
-    </nav>
   </header>
 
   <!-- Информация о текущей области космоса -->
-  <section class="info">
-    <p>LIVE SIMULATION / MILKY WAY</p>
-    <h1>Solar system</h1>
-    <p>Sol · Orion Arm</p>
-  </section>
+<section class="info">
+  <p>ASTRONOMICAL OBSERVATION SYSTEM</p>
+  <h1>THE SOLAR SYSTEM</h1>
+  <p>Milky Way Galaxy</p>
+  <p>Explore our cosmic neighborhood.</p>
+</section>
 
   <!-- Информация о выбранной планете -->
-  <section class="planet-panel">
+  <!--<section class="planet-panel">
     <h2 id="planet-name">Solar System</h2>
-
     <p id="planet-description">
       Explore our cosmic neighborhood.
     </p>
-  </section>
+  </section>-->
 
-  <!-- Журнал действий AI-агента -->
-  <section id="logs" class="mission-log">
+<!-- Журнал действий AI-агента -->
+  <!-- <section id="logs" class="mission-log">
     <h2>AI MISSION LOG</h2>
     <div id="log-list"></div>
-  </section>
+  </section> -->
 
   <!-- Научный отчёт о выбранном объекте -->
   <section id="report" class="report hidden">
@@ -71,10 +63,9 @@
 
   <!-- Панель исследования -->
   <section class="assistant">
-    <h2>Where will your curiosity take you?</h2>
+    <h2>Welcome to Space Explorer AI</h2>
 
     <p>
-      Welcome to Space Explorer AI.
       Что вы хотите сегодня изучить?
     </p>
 
@@ -87,34 +78,11 @@
       >
 
       <button type="submit">
-        Explore →
+        Исследовать
       </button>
     </form>
-
-    <!-- Быстрые запросы -->
-    <div class="quick-queries">
-      <button type="button" data-query="Найди Сатурн">
-        Explore Saturn
-      </button>
-
-      <button
-        type="button"
-        data-query="Найди ближайшую экзопланету"
-      >
-        Find an exoplanet
-      </button>
-
-      <button
-        type="button"
-        data-query="Есть ли жизнь на Марсе?"
-      >
-        Is there life on Mars?
-      </button>
-    </div>
-  </section>
 
   <!-- Подключение главного JavaScript-файла -->
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
-

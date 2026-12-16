@@ -579,11 +579,7 @@ document.getElementById('zoom-out').onclick = () => camera.position.sub(controls
 document.getElementById('reset-camera').onclick = () => {
   travel = { start: performance.now(), duration: 2200, from: camera.position.clone(), to: new THREE.Vector3(0, 30, 65), oldTarget: controls.target.clone(), target: new THREE.Vector3(0, 0, 0), object: null };
 };
-let showOrbits = true;
-document.getElementById('toggle-orbits').onclick = () => {
-  showOrbits = !showOrbits;
-  orbitMeshes.forEach(mesh => mesh.visible = showOrbits);
-};
+
 
 // N. Главный цикл: обновляет движение и рисует каждый кадр
 const clock = new THREE.Clock();
